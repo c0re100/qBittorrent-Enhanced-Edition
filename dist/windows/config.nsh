@@ -26,7 +26,7 @@
 
 ; Option that controls the installer's window name
 ; If set, its value will be used like this:
-; "qbittorrent_${QBT_INSTALLER_FILENAME}_setup.exe"
+; "qbittorrent_enhanced_${QBT_INSTALLER_FILENAME}_setup.exe"
 ; If not set, the installer filename will be auto composed from QBT_VERSION
 ; If you set this define then you MUST set QBT_INSTALLER_WINDOWNAME too. Otherwise it will be ignored.
 ; This define is meant to ease automation from scripts/commandline
@@ -92,10 +92,10 @@ Name "qBittorrent ${QBT_INSTALLER_WINDOWNAME}"
 OutFile "qbittorrent_${QBT_INSTALLER_FILENAME}_setup.exe"
 
 ;Installer Version Information
-VIAddVersionKey "ProductName" "qBittorrent"
-VIAddVersionKey "CompanyName" "The qBittorrent project"
+VIAddVersionKey "ProductName" "qBittorrent Enhanced"
+VIAddVersionKey "CompanyName" "The qBittorrent Enhanced project"
 VIAddVersionKey "LegalCopyright" "Copyright ©2006-2026 The qBittorrent project"
-VIAddVersionKey "FileDescription" "qBittorrent - A Bittorrent Client"
+VIAddVersionKey "FileDescription" "qBittorrent Enhanced - A Enhanced Bittorrent Client"
 VIAddVersionKey "FileVersion" "${QBT_VERSION}"
 
 ; VIProductVersion needs a 4 part version.
