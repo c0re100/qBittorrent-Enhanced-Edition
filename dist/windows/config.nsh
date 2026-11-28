@@ -26,7 +26,7 @@
 
 ; Option that controls the installer's window name
 ; If set, its value will be used like this:
-; "qbittorrent_enhanced_${QBT_INSTALLER_FILENAME}_setup.exe"
+; "qbittorrent_${QBT_INSTALLER_FILENAME}_setup.exe"
 ; If not set, the installer filename will be auto composed from QBT_VERSION
 ; If you set this define then you MUST set QBT_INSTALLER_WINDOWNAME too. Otherwise it will be ignored.
 ; This define is meant to ease automation from scripts/commandline
@@ -86,10 +86,10 @@ SetCompressorDictSize 64
 !define MUI_FINISHPAGE_RUN_TEXT $(launch_qbt)
 
 ; The name of the installer
-Name "qBittorrent ${QBT_INSTALLER_WINDOWNAME}"
+Name "qBittorrent Enhanced ${QBT_INSTALLER_WINDOWNAME}"
 
 ; The file to write
-OutFile "qbittorrent_${QBT_INSTALLER_FILENAME}_setup.exe"
+OutFile "qbittorrent_enhanced_${QBT_INSTALLER_FILENAME}_setup.exe"
 
 ;Installer Version Information
 VIAddVersionKey "ProductName" "qBittorrent Enhanced"
