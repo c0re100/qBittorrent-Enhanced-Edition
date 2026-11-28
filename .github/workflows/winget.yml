@@ -18,4 +18,5 @@ jobs:
         with:
           identifier: c0re100.qBittorrent-Enhanced-Edition
           version: ${{ steps.get-version.outputs.version }}
+          # Use a classic PAT with public_repo and workflow scopes to sync the winget-pkgs fork.
           token: ${{ secrets.WINGET_TOKEN }}
