@@ -24,6 +24,30 @@ jobs:
     runs-on: ${{ matrix.runner }}
     container: "ubuntu:22.04"
     steps:
+      - name: Install action prerequisites for Gitea
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITEA_ACTIONS:-}" != "true" ]; then
+            echo "Skipping prerequisite installation outside Gitea Actions."
+            exit 0
+          fi
+
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git
+
+          setup_script=$(mktemp)
+          trap 'rm -f "$setup_script"' EXIT
+          curl --fail --silent --show-error --location --retry 3 \
+            https://deb.nodesource.com/setup_24.x -o "$setup_script"
+          bash "$setup_script"
+          apt-get install -y --no-install-recommends nodejs
+
+          node --version
+          node -e 'if (process.versions.node.split(".")[0] !== "24") process.exit(1)'
+          git --version
+
       - name: Checkout
         uses: actions/checkout@v7
       - uses: actions/cache@v6
@@ -71,6 +95,30 @@ jobs:
           - i686-unknown-linux-musl
           - loongarch64-unknown-linux-musl
     steps:
+      - name: Install action prerequisites for Gitea
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITEA_ACTIONS:-}" != "true" ]; then
+            echo "Skipping prerequisite installation outside Gitea Actions."
+            exit 0
+          fi
+
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git
+
+          setup_script=$(mktemp)
+          trap 'rm -f "$setup_script"' EXIT
+          curl --fail --silent --show-error --location --retry 3 \
+            https://deb.nodesource.com/setup_24.x -o "$setup_script"
+          bash "$setup_script"
+          apt-get install -y --no-install-recommends nodejs
+
+          node --version
+          node -e 'if (process.versions.node.split(".")[0] !== "24") process.exit(1)'
+          git --version
+
       - name: Checkout
         uses: actions/checkout@v7
       - uses: actions/cache@v6
