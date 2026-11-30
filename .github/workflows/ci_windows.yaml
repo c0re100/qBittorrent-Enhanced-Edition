@@ -120,8 +120,22 @@ jobs:
             --stagedir=.\ `
             --with-headers
 
+      # Fetch explicitly from GitHub while keeping uses syntax valid on both services.
+      - name: Fetch Qt action
+        shell: bash
+        run: |
+          set -euo pipefail
+          action_dir=.github/_actions/install-qt-action
+          git clone --depth 1 --branch v4 https://github.com/jurplel/install-qt-action.git "$action_dir"
+
+          # Resolve the composite action's internal step against the downloaded copy.
+          sed -e 's|uses: jurplel/install-qt-action/action@v4|uses: ./.github/_actions/install-qt-action/action|' \
+              -e 's|uses: \$/action|uses: ./.github/_actions/install-qt-action/action|' \
+              "$action_dir/action.yml" > "$action_dir/action.local.yml"
+          mv "$action_dir/action.local.yml" "$action_dir/action.yml"
+
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+        uses: ./.github/_actions/install-qt-action
         with:
           version: "6.10.3"
           arch: ${{ matrix.config.qt_arch }}
