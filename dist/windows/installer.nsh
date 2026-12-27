@@ -84,7 +84,7 @@ Section $(inst_startmenu) ;"Create Start Menu Shortcut"
 
 SectionEnd
 
-Section /o $(inst_startup) ;"Start qBittorrent on Windows start up"
+Section /o $(inst_startup) ;"Start qBittorrent on Windows startup"
 
   !insertmacro UAC_AsUser_Call Function inst_startup_user ${UAC_SYNCREGISTERS}|${UAC_SYNCOUTDIR}|${UAC_SYNCINSTDIR}
 
@@ -92,7 +92,7 @@ SectionEnd
 
 Function inst_startup_user
 
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "qBittorrent" "$INSTDIR\qbittorrent.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "qBittorrent" '"$INSTDIR\qbittorrent.exe"'
 
 FunctionEnd
 
@@ -170,6 +170,16 @@ Function check_instance
 FunctionEnd
 
 Function PageFinishRun
+
+  ; Disable the Finish button before invoking UAC_AsUser_ExecShell.
+  ; UAC.dll pumps window messages while waiting for the outer process to
+  ; finish ShellExecuteEx; without disabling IDOK, a second click/activation
+  ; re-enters PageFinishRun, corrupts UAC.dll's single-slot IPC events, and
+  ; leaves a blank unresponsive window.
+  Push $0
+  GetDlgItem $0 $HWNDPARENT 1 ; IDOK (Finish button)
+  EnableWindow $0 0
+  Pop $0
 
   !insertmacro UAC_AsUser_ExecShell "" "$INSTDIR\qbittorrent.exe" "" "" ""
 
