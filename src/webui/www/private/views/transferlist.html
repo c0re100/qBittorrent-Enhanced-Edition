@@ -108,6 +108,7 @@
 
         const setup = () => {
             torrentsTable.setup("torrentsTableDiv", "torrentsTableFixedHeaderDiv", contextMenu);
+            window.qBittorrent.ManualGroups.init(torrentsTable);
         };
 
         return exports();
